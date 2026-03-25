@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeu concours de Pâques - Franck Provost</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: "Georgia", "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.55), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,255,255,0.35), transparent 25%),
+        linear-gradient(180deg, #edf3fa 0%, #dbe7f3 45%, #cfdcea 100%);
+      height: 100%;
+      color: #1d3552;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background: #7ea2c8;
+      top: -120px;
+      left: -80px;
+    }
+
+    body::after {
+      background: #d6b56f;
+      bottom: -130px;
+      right: -90px;
+    }
+
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkles span {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(255,255,255,0.9);
+      animation: twinkle 4s infinite ease-in-out;
+    }
+
+    .sparkles span:nth-child(1) { top: 12%; left: 14%; animation-delay: 0s; }
+    .sparkles span:nth-child(2) { top: 22%; left: 78%; animation-delay: 1s; }
+    .sparkles span:nth-child(3) { top: 72%; left: 20%; animation-delay: 2.2s; }
+    .sparkles span:nth-child(4) { top: 64%; left: 84%; animation-delay: 1.4s; }
+    .sparkles span:nth-child(5) { top: 40%; left: 10%; animation-delay: 2.7s; }
+    .sparkles span:nth-child(6) { top: 30%; left: 55%; animation-delay: 3.3s; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.5); opacity: 0.3; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .top-shell {
+      position: relative;
+      z-index: 2;
+      width: min(1100px, calc(100% - 40px));
+      margin: 18px auto 12px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 28px;
+      box-shadow: 0 16px 40px rgba(30, 53, 82, 0.12);
+      overflow: hidden;
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, #1f3b5c 0%, #31557d 100%);
+      color: white;
+      padding: 20px 24px 18px;
+      position: relative;
+    }
+
+    .brand-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .brand-line h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle-wrap {
+      text-align: center;
+      padding: 16px 20px 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(246,249,253,0.9));
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 900px;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #516a84;
+    }
+
+    .highlight {
+      color: #1f3b5c;
+      font-weight: 700;
+    }
+
+    .dashboard {
+      position: absolute;
+      top: 158px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1100px, calc(100% - 40px));
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .stat-card {
+      min-width: 150px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid rgba(255,255,255,0.75);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 28px rgba(26, 48, 75, 0.12);
+      border-radius: 20px;
+      padding: 16px 22px;
+      pointer-events: auto;
+    }
+
+    .stat-label {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      color: #6a8199;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: Arial, sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #1f3b5c;
+    }
+
+    .game-wrapper {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    #gameArea {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .floor-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -110px;
+      transform: translateX(-50%);
+      width: 1200px;
+      height: 260px;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.2) 45%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .decor-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.4);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .decor-ring.one {
+      width: 220px;
+      height: 220px;
+      top: 180px;
+      left: -70px;
+    }
+
+    .decor-ring.two {
+      width: 300px;
+      height: 300px;
+      bottom: 70px;
+      right: -110px;
+    }
+
+    .egg {
+      position: absolute;
+      width: 60px;
+      height: 78px;
+      cursor: pointer;
+      z-index: 2;
+      transform-origin: center;
+      animation: floatWobble 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 12px rgba(20, 36, 58, 0.18));
+    }
+
+    .egg-shape {
+      width: 100%;
+      height: 100%;
+      border-radius: 50% 50% 47% 47% / 58% 58% 42% 42%;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.68);
+      box-shadow:
+        inset -10px -14px 14px rgba(0,0,0,0.1),
+        inset 8px 10px 14px rgba(255,255,255,0.32);
+    }
+
+    .egg.blue .egg-shape {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,0.55), transparent 18%),
+        linear-gradient(180deg, #6c92bc 0%, #31557f 100%);
+    }
+
+    .egg.gray .egg-shape {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,0.5), transparent 18%),
+        linear-gradient(180deg, #c5ced8 0%, #8f9eac 100%);
+    }
+
+    .egg.gold .egg-shape {
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,0.55), transparent 18%),
+        linear-gradient(180deg, #f0d48d 0%, #cfab4f 100%);
+    }
+
+    .egg-shape::before,
+    .egg-shape::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      width: 80%;
+      border-radius: 999px;
+      opacity: 0.9;
+    }
+
+    .egg-shape::before {
+      top: 24%;
+      height: 9px;
+      background: rgba(255,255,255,0.76);
+    }
+
+    .egg-shape::after {
+      top: 52%;
+      height: 8px;
+      background: rgba(255,255,255,0.46);
+    }
+
+    .egg-pattern {
+      position: absolute;
+      inset: 0;
+    }
+
+    .egg-pattern span {
+      position: absolute;
+      display: block;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.55);
+    }
+
+    .egg-pattern span:nth-child(1) {
+      width: 14px;
+      height: 14px;
+      top: 12px;
+      left: 10px;
+      opacity: 0.35;
+    }
+
+    .egg-pattern span:nth-child(2) {
+      width: 12px;
+      height: 12px;
+      top: 20px;
+      right: 12px;
+      opacity: 0.35;
+    }
+
+    .egg-pattern span:nth-child(3) {
+      width: 26px;
+      height: 6px;
+      bottom: 18px;
+      left: 17px;
+      opacity: 0.4;
+    }
+
+    .egg.blue .egg-pattern .accent {
+      background: rgba(212, 225, 241, 0.95);
+    }
+
+    .egg.gray .egg-pattern .accent {
+      background: rgba(244, 248, 252, 0.92);
+    }
+
+    .egg.gold .egg-pattern .accent {
+      background: rgba(255, 244, 210, 0.95);
+    }
+
+    .egg-hit {
+      position: absolute;
+      color: #1f3b5c;
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      pointer-events: none;
+      z-index: 5;
+      animation: popScore 0.8s ease-out forwards;
+      text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+    }
+
+    @keyframes popScore {
+      0% { opacity: 0; transform: translateY(0) scale(0.7); }
+      20% { opacity: 1; transform: translateY(-10px) scale(1); }
+      100% { opacity: 0; transform: translateY(-40px) scale(1.08); }
+    }
+
+    @keyframes floatWobble {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .popup {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 23, 38, 0.58);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+      padding: 20px;
+    }
+
+    .popup-content {
+      width: min(560px, 100%);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,248,252,0.96));
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 28px;
+      box-shadow: 0 26px 70px rgba(10, 22, 40, 0.28);
+      padding: 34px 30px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .popup-content::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 8px;
+      background: linear-gradient(90deg, #2f557f, #6f8eb2, #cfad56);
+    }
+
+    .popup-icon {
+      width: 84px;
+      height: 84px;
+      margin: 4px auto 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #f7fbff, #dfeaf6);
+      box-shadow: inset 0 2px 10px rgba(255,255,255,0.8), 0 8px 22px rgba(31,59,92,0.12);
+      font-size: 40px;
+    }
+
+    .popup-title {
+      margin: 0 0 12px;
+      color: #1f3b5c;
+      font-size: 36px;
+    }
+
+    .popup-text {
+      margin: 0 auto 24px;
+      max-width: 440px;
+      font-family: Arial, sans-serif;
+      color: #536a83;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .thanks-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #1f3b5c, #355b86);
+      color: white;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 10px 24px rgba(31,59,92,0.22);
+    }
+
+    .legend {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 24px;
+      z-index: 3;
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 18px;
+      padding: 12px 18px;
+      box-shadow: 0 12px 28px rgba(26, 48, 75, 0.12);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #5d738a;
+    }
+
+    .legend strong {
+      color: #1f3b5c;
+    }
+
+    @media (max-width: 700px) {
+      .dashboard {
+        top: 190px;
+      }
+
+      .stats {
+        gap: 12px;
+      }
+
+      .stat-card {
+        min-width: auto;
+        flex: 1;
+        padding: 12px 14px;
+      }
+
+      .stat-value {
+        font-size: 24px;
+      }
+
+      .top-shell {
+        margin-top: 10px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+      }
+
+      .legend {
+        width: calc(100% - 30px);
+        bottom: 16px;
+      }
+
+      .egg {
+        width: 52px;
+        height: 68px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="decor-ring one"></div>
+  <div class="decor-ring two"></div>
+  <div class="floor-glow"></div>
+
+  <div class="top-shell">
+    <div class="top-bar">
+      <div class="brand-line">
+        <div class="brand-badge">Nouvelle gamme • Boucles</div>
+        <h1>Franck Provost</h1>
+        <div class="brand-badge">Jeu concours de Pâques</div>
+      </div>
+    </div>
+
+    <div class="subtitle-wrap">
+      <p class="subtitle">
+        Attrape un maximum d’œufs de Pâques pour découvrir l’univers de la
+        <span class="highlight">nouvelle gamme cheveux bouclés</span> et vivre une expérience digitale plus chic, plus premium et plus immersive.
+      </p>
+    </div>
+  </div>
+
+  <div class="dashboard">
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Score</div>
+        <div class="stat-value" id="score">0</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Temps restant</div>
+        <div class="stat-value" id="time">20</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-wrapper">
+    <div id="gameArea"></div>
+  </div>
+
+  <div class="legend">
+    <strong>Œuf bleu</strong> : 1 point •
+    <strong>Œuf gris</strong> : 2 points •
+    <strong>Œuf doré</strong> : 5 points
+  </div>
+
+  <div class="popup" id="endPopup">
+    <div class="popup-content">
+      <div class="popup-icon">🎀</div>
+      <h2 class="popup-title">Merci</h2>
+      <p class="popup-text" id="resultText"></p>
+      <div class="thanks-pill">Merci pour votre participation</div>
+    </div>
+  </div>
+
+  <script>
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+    const timeDisplay = document.getElementById("time");
+    const endPopup = document.getElementById("endPopup");
+    const resultText = document.getElementById("resultText");
+
+    let score = 0;
+    let timeLeft = 20;
+    let eggSpawner;
+    let timerInterval;
+    let gameRunning = true;
+
+    function createEggElement(color) {
+      const egg = document.createElement("div");
+      egg.className = `egg ${color}`;
+
+      egg.innerHTML = `
+        <div class="egg-shape">
+          <div class="egg-pattern">
+            <span class="accent"></span>
+            <span class="accent"></span>
+            <span class="accent"></span>
+          </div>
+        </div>
+      `;
+
+      return egg;
+    }
+
+    function showScorePopup(points, x, y) {
+      const note = document.createElement("div");
+      note.className = "egg-hit";
+      note.textContent = `+${points}`;
+      note.style.left = `${x}px`;
+      note.style.top = `${y}px`;
+      gameArea.appendChild(note);
+
+      setTimeout(() => note.remove(), 780);
+    }
+
+    function createEgg() {
+      if (!gameRunning) return;
+
+      const colors = ["blue", "gray", "gold"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const egg = createEggElement(color);
+
+      const maxX = window.innerWidth - 70;
+      egg.style.left = Math.random() * maxX + "px";
+      egg.style.top = "-90px";
+
+      gameArea.appendChild(egg);
+
+      let topPos = -90;
+      const speed = 1.8 + Math.random() * 2.8;
+
+      const fall = setInterval(() => {
+        if (!gameRunning) {
+          clearInterval(fall);
+          egg.remove();
+          return;
+        }
+
+        topPos += speed;
+        egg.style.top = topPos + "px";
+
+        if (topPos > window.innerHeight + 100) {
+          clearInterval(fall);
+          egg.remove();
+        }
+      }, 16);
+
+      egg.addEventListener("click", (event) => {
+        if (!gameRunning) return;
+
+        let points = 1;
+        if (color === "gray") points = 2;
+        if (color === "gold") points = 5;
+
+        score += points;
+        scoreDisplay.textContent = score;
+
+        const rect = egg.getBoundingClientRect();
+        showScorePopup(points, rect.left + rect.width / 2 - 8, rect.top);
+
+        clearInterval(fall);
+        egg.remove();
+      });
+    }
+
+    function endGame() {
+      gameRunning = false;
+      clearInterval(eggSpawner);
+      clearInterval(timerInterval);
+
+      resultText.innerHTML = `
+        Votre score final est de <strong>${score} points</strong>.<br><br>
+        Merci pour votre participation au jeu concours de Pâques Franck Provost, imaginé autour de la nouvelle gamme dédiée aux cheveux bouclés.
+      `;
+
+      endPopup.style.display = "flex";
+    }
+
+    function startGame() {
+      score = 0;
+      timeLeft = 20;
+      gameRunning = true;
+
+      scoreDisplay.textContent = score;
+      timeDisplay.textContent = timeLeft;
+      endPopup.style.display = "none";
+
+      eggSpawner = setInterval(createEgg, 650);
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timeDisplay.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
